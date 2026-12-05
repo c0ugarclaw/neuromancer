@@ -1,11 +1,9 @@
-mod dataset;
-
-use dataset::Dataset;
+use neuromancer::dataset::Dataset;
 use std::error::Error;
 
 fn main() -> Result<(), Box<dyn Error>> {
     // 1. Load raw CSV (has_headers = false for MNIST)
-    let raw = Dataset::from_csv("data/mnist_train.csv", false)?;
+    let raw = Dataset::from_csv("D:/rust_code/neuromancer/data/mnist_train.csv", false)?;
 
     // 2. Assign column 0 as the target label
     let data = raw.set_target(0)?;
