@@ -1,9 +1,42 @@
 [package]
 name = "neuromancer"
-version = "0.1.0"
-edition = "2024"
+version = "0.1.0-beta.1"
+edition = "2021"
+description = "A Pandas-like data processing and TensorFlow-inspired deep learning library in Rust"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/c0ugarclaw/neuromancer"
+readme = "README.md"
+keywords = ["machine-learning", "machine-learning", "tensor", "wgpu", "cuda"]
+categories = ["science", "mathematics"]
 
 [dependencies]
-csv = "1.4.0"
-ndarray = "0.17.2"
-plotters = "0.3.7"
+ndarray = "0.16"
+csv = "1"
+plotters = "0.3"
+
+# GPU backend (NVIDIA + AMD via Vulkan/DX12/Metal). Optional: build CPU-only
+# with `cargo build --no-default-features`.
+wgpu = { version = "22", optional = true }
+pollster = { version = "0.3", optional = true }
+bytemuck = { version = "1", optional = true }
+
+# NVIDIA-only CUDA backend (cuBLAS). Opt-in: needs the CUDA Toolkit to build.
+# CUDA 13.5 is newer than any version cudarc knows, so name a supported one
+# explicitly. The driver API is backward compatible, so the 13.x bindings
+# should work against a newer toolkit. If cuda-13010 is rejected, try cuda-13000.
+cudarc = { version = "0.19", optional = true, features = [
+    "driver", "nvrtc", "cublas", "cuda-13010",
+] }
+
+[features]
+default = ["gpu"]
+gpu = ["dep:wgpu", "dep:pollster", "dep:bytemuck"]
+cuda = ["dep:cudarc"]
+
+# Training is slow in debug builds; keep tests and examples reasonably quick.
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = true
