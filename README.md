@@ -12,13 +12,13 @@
 * Or you can run the "xor.rs" file which does not require external dataset.
 ### For NVIDIA users
 ```bash
-$ cargo run --release --features cuda --example mnist -- mnist_train.csv
+$ cargo run --features cuda --example mnist -- mnist_train.csv
 ```
 ### For all GPUs (AMD Radeon & NVIDIA & Intel Arc)
 ```bash
-$ cargo run --release --example mnist -- mnist_train.csv
+$ cargo run --example mnist -- mnist_train.csv
 ```
 ### CPU backend
 ```bash
-$ cargo run --release --no-default-features --example mnist -- mnist_train.csv
+$ cargo run --no-default-features --example mnist -- mnist_train.csv
 ```
