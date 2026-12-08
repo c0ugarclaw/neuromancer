@@ -4,20 +4,18 @@
 
   <br /><br />
 
-  **Physics-Informed Subsurface Modeling & Geophysical Inversion Engine**
+  **A Lightweight, From-Scratch Machine Learning Library**
 
   <p>
     <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=fb923c" alt="Rust" />
     <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=38bdf8" alt="Python" />
-    <img src="https://img.shields.io/badge/PyTorch-000000?style=for-the-badge&logo=pytorch&logoColor=ee4c2c" alt="PyTorch" />
-    <img src="https://img.shields.io/badge/WebAssembly-000000?style=for-the-badge&logo=webassembly&logoColor=654ff0" alt="WebAssembly" />
     <img src="https://img.shields.io/badge/License-MIT-000000?style=for-the-badge&logoColor=fde047" alt="MIT License" />
   </p>
 
   [Overview](#-overview) •
-  [Capabilities](#-capabilities) •
+  [Features](#-features) •
   [Quickstart](#-quickstart) •
-  [Architecture](#-architecture)
+  [Structure](#-structure)
 
 </div>
 
@@ -25,22 +23,22 @@
 
 ### ◈ Overview
 
-**NEUROMANCER** bridges classical geophysical inverse theory with modern scientific computing. Built for speed, numerical stability, and reproducibility, it transforms noisy subsurface measurements into high-resolution geological models.
+**NEUROMANCER** is a minimal machine learning library built from scratch to keep core ML algorithms transparent, lightweight, and easy to understand—without heavy external deep-learning frameworks.
 
-- **⚡ Deterministic Core** — Zero-cost abstractions and SIMD-friendly numerical kernels written in Rust.
-- **🧠 Physics-Constrained ML** — Neural operators coupled with forward-modeling operators for regularized subsurface recovery.
-- **🧭 Exploration Ready** — Tailored for mineral mapping, potential field profiling, and multi-parameter inversion.
+- **⚡ Clean & Lightweight** — Focused on core math, matrix operations, and readable implementations.
+- **🧠 Built From Scratch** — Fundamental ML models, loss functions, and optimization loops written directly without PyTorch or TensorFlow.
+- **🔧 Modular Design** — Easy to inspect, extend, and experiment with on custom datasets.
 
 ---
 
-### ❖ Capabilities
+### ❖ Features
 
-| Module | Description | Stack |
-| :--- | :--- | :--- |
-| **`nm-core`** | Damped least-squares, Tikhonov regularization & sparse matrix solvers | `Rust` `ndarray` `Rayon` |
-| **`nm-forward`** | 1D/2D synthetic forward operators for seismic & potential fields | `Rust` `Python` |
-| **`nm-neural`** | Physics-informed neural inversion & uncertainty quantification | `Python` `PyTorch` |
-| **`nm-wasm`** | Browser-native interactive telemetry & live inversion sandbox | `WebAssembly` `JS` |
+| Component | Description |
+| :--- | :--- |
+| **Core Math / Tensors** | Basic array operations, dot products, broadcasting, and activation functions |
+| **Classical ML** | Linear & logistic regression, clustering, and distance-based classifiers |
+| **Neural Primitives** | Dense layers, forward/backward passes, and gradient descent optimizers |
+| **Metrics & Utils** | Train/test splitting, normalization, and evaluation metrics |
 
 ---
 
@@ -51,8 +49,6 @@
 git clone [https://github.com/c0ugarclaw/neuromancer.git](https://github.com/c0ugarclaw/neuromancer.git)
 cd neuromancer
 
-# Build the Rust numerical engine
-cargo build --release
-
-# Install Python bindings & ML pipeline
-pip install -e .
+# Build / install locally
+cargo build --release   # if using Rust
+pip install -e .        # if using Python
