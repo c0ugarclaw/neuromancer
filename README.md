@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="assets/neuromancer_logo.svg" alt="NEUROMANCER" width="680" />
+  <img src="assets/neuromancer_logo.svg" alt="NEUROMANCER" width="1000" />
 
   <br /><br />
 
